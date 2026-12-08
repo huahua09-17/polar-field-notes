@@ -71,7 +71,7 @@ jobs:
           _cov_css_old = _b64v.b64decode("Lmhlcm8gaW1ne3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM4JTt6LWluZGV4Oi0yfQ==").decode("utf-8")
           _cov_css_new = _b64v.b64decode("Lmhlcm8gaW1nLC5oZXJvIHZpZGVve3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvdmVyO29iamVjdC1wb3NpdGlvbjpjZW50ZXIgMzglO3otaW5kZXg6LTJ9Lmhlcm8gdmlkZW97YmFja2dyb3VuZDojMGEyYzQ0fQ==").decode("utf-8")
           s2 = s2.replace(_cov_css_old, _cov_css_new, 1)
-          _cov_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJoZXJvLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9Im5vbmUiPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
+          _cov_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJoZXJvLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9ImF1dG8iPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
           import re as _rev
           s2 = _rev.sub(r'(<section class="hero">\s*)<img[^>]*>', lambda m: m.group(1) + _cov_vh, s2, count=1)
 
@@ -79,7 +79,7 @@ jobs:
           _gate_css_old = _b64v.b64decode("LmdhdGUgPiBpbWd7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvdmVyO29iamVjdC1wb3NpdGlvbjpjZW50ZXIgMzQlfQ==").decode("utf-8")
           _gate_css_new = _b64v.b64decode("LmdhdGUgPiBpbWcsLmdhdGUgPiB2aWRlb3twb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM0JX0uZ2F0ZSA+IHZpZGVve2JhY2tncm91bmQ6IzBhMmM0NH0=").decode("utf-8")
           s2 = s2.replace(_gate_css_old, _gate_css_new, 1)
-          _gate_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJnYXRlLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9Im5vbmUiPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
+          _gate_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJnYXRlLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9ImF1dG8iPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
           s2 = _rev.sub(r'(<section class="gate">\s*)<img[^>]*>', lambda m: m.group(1) + _gate_vh, s2, count=1)
           print('fast chars', len(s2))
           PY
