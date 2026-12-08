@@ -65,6 +65,15 @@ jobs:
               (root / ('fast%02d.txt' % (i // CH + 1))).write_text(s2[i:i + CH], encoding='utf-8')
           loader = '<!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中 v6…</div><script>\nvar N=3,done=0,boot=document.getElementById("boot"),CDN="https://cdn.jsdelivr.net/gh/huahua09-17/polar-field-notes@main/";\nsetTimeout(function(){if(document.getElementById("boot"))boot.textContent="正在加载，请稍候…";},15000);\nfunction getPart(i){var name="fast"+String(i+1).padStart(2,"0")+".txt";var b="?v="+encodeURIComponent((location.search.match(/[?&]v=([^&]+)/)||[])[1]||"6");return fetch(name+b).then(function(r){if(!r.ok)throw new Error("local");return r.text();}).catch(function(){return fetch(CDN+name+b).then(function(r){return r.text();});}).then(function(t){done++;boot.textContent="极地来信 正在加载 "+done+"/"+N+"…";return t.replace(/\\r?\\n$/,"");});}\nPromise.all(Array.from({length:N},function(_,i){return getPart(i)})).then(function(a){document.open();document.write(a.join(""));document.close();}).catch(function(e){boot.textContent="加载失败："+e.message});\n</script></body></html>'
           (root / 'index.html').write_text(loader, encoding='utf-8')
+
+          # === 首页封面动态视频注入 ===
+          import base64 as _b64v
+          _cov_css_old = _b64v.b64decode("Lmhlcm8gaW1ne3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM4JTt6LWluZGV4Oi0yfQ==").decode("utf-8")
+          _cov_css_new = _b64v.b64decode("Lmhlcm8gaW1nLC5oZXJvIHZpZGVve3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvdmVyO29iamVjdC1wb3NpdGlvbjpjZW50ZXIgMzglO3otaW5kZXg6LTJ9Lmhlcm8gdmlkZW97YmFja2dyb3VuZDojMGEyYzQ0fQ==").decode("utf-8")
+          s2 = s2.replace(_cov_css_old, _cov_css_new, 1)
+          _cov_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJoZXJvLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9Im5vbmUiPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
+          import re as _rev
+          s2 = _rev.sub(r'(<section class="hero">\s*)<img[^>]*>', lambda m: m.group(1) + _cov_vh, s2, count=1)
           print('fast chars', len(s2))
           PY
       - name: Commit generated files
