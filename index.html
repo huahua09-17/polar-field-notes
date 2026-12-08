@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset=utf-8><title>极地来信 · POLAR FIELD NOTES</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中…</div><script>
+var N=13;
+Promise.all(Array.from({length:N},function(_,i){return fetch("part"+String(i+1).padStart(2,"0")+".txt").then(function(r){return r.text()})})).then(function(a){document.open();document.write(a.join(""));document.close()}).catch(function(e){document.getElementById("boot").textContent="加载失败："+e.message});
+</script></body></html>
