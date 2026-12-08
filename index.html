@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中 v4…</div><script>
+<!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中 v5…</div><script>
 var N=3,done=0,boot=document.getElementById("boot"),CDN="https://cdn.jsdelivr.net/gh/huahua09-17/polar-field-notes@main/";
 setTimeout(function(){if(document.getElementById("boot"))boot.textContent="正在加载，请稍候…";},15000);
 function getPart(i){var name="fast"+String(i+1).padStart(2,"0")+".txt";return fetch(name).then(function(r){if(!r.ok)throw new Error("local");return r.text();}).catch(function(){return fetch(CDN+name).then(function(r){return r.text();});}).then(function(t){done++;boot.textContent="极地来信 正在加载 "+done+"/"+N+"…";return t.replace(/\r?\n$/,"");});}
