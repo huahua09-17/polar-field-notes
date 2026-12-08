@@ -58,7 +58,7 @@ jobs:
           s2 = re.sub(r'src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)"', lambda m: 'src="%s" data-img="%s"' % (ph, keys[m.group(1)]), s)
           s2 = re.sub(r'img: "data:image/jpeg;base64,([A-Za-z0-9+/=]+)"', lambda m: 'img: IMG["%s"]' % keys[m.group(1)], s2)
           s2 = s2.replace('<body', '<body><script>' + imgjs + '</script>', 1)
-          fill = "<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-img')];});});</script>"
+          fill = "<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-img')];});document.querySelectorAll('video[autoplay]').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});});</script>"
           s2 = s2.replace('</body>', fill + '</body>')
           CH = 380000
           for i in range(0, len(s2), CH):
