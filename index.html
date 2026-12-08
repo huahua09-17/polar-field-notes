@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中…</div><script>
 var N=13;
-Promise.all(Array.from({length:N},function(_,i){return fetch("part"+String(i+1).padStart(2,"0")+".txt").then(function(r){return r.text()})})).then(function(a){
+Promise.all(Array.from({length:N},function(_,i){return fetch("part"+String(i+1).padStart(2,"0")+".txt").then(function(r){return r.text()}).then(function(t){return t.replace(/\r?\n$/,"")})})).then(function(a){
   var html=a.join("");
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   location.replace(URL.createObjectURL(blob));
