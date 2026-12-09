@@ -78,20 +78,21 @@ jobs:
           s2 = re.sub(r'src="data:image/jpeg;base64,([A-Za-z0-9+/=]+)"', lambda m: 'src="%s" data-img="%s"' % (ph, keys[m.group(1)]), s)
           s2 = re.sub(r'img: "data:image/jpeg;base64,([A-Za-z0-9+/=]+)"', lambda m: 'img: IMG["%s"]' % keys[m.group(1)], s2)
           s2 = s2.replace('<body', '<body><script>' + imgjs + '</script>', 1)
-          fill = "<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-img')];});document.querySelectorAll('video[autoplay]').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});});</script>"
+          fill = "<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-img')];});function tryPlay(){document.querySelectorAll('video[autoplay]').forEach(function(v){var p=v.play();if(p&&p.catch)p.catch(function(){});});}tryPlay();setTimeout(tryPlay,300);setTimeout(tryPlay,1200);document.addEventListener('touchstart',tryPlay,{passive:true});document.addEventListener('click',tryPlay);document.addEventListener('visibilitychange',function(){if(!document.hidden)tryPlay();});});</script>"
           s2 = s2.replace('</body>', fill + '</body>')
+          # === 进入页复用封面视频 ===
+          _gate_css_old = _b64.b64decode("LmdhdGUgPiBpbWd7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvdmVyO29iamVjdC1wb3NpdGlvbjpjZW50ZXIgMzQlfQ==").decode("utf-8")
+          _gate_css_new = _b64.b64decode("LmdhdGUgPiBpbWcsLmdhdGUgPiB2aWRlb3twb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM0JX0uZ2F0ZS1wb3N0ZXJ7ei1pbmRleDowfS5nYXRlID4gdmlkZW97ei1pbmRleDowO2JhY2tncm91bmQ6dHJhbnNwYXJlbnR9LmdhdGU6OmFmdGVye3otaW5kZXg6MX0=").decode("utf-8")
+          s2 = s2.replace(_gate_css_old, _gate_css_new, 1)
+          _gate_vh = _b64.b64decode("PGltZyBjbGFzcz0iZ2F0ZS1wb3N0ZXIiIHNyYz0iY292ZXItbG9vcC53ZWJwP3Y9OSIgYWx0PSIiPjx2aWRlbyBjbGFzcz0iZ2F0ZS12aWRlbyIgYXV0b3BsYXkgbXV0ZWQgbG9vcCBwbGF5c2lubGluZSBwcmVsb2FkPSJhdXRvIiBwb3N0ZXI9ImNvdmVyLXBvc3Rlci5qcGc/dj05Ij48c291cmNlIHNyYz0iY292ZXIubXA0P3Y9OSIgdHlwZT0idmlkZW8vbXA0Ij48L3ZpZGVvPg==").decode("utf-8")
+          s2 = _rev.sub(r'(<section class="gate">\s*)<img[^>]*>', lambda m: m.group(1) + _gate_vh, s2, count=1)
+
           CH = 380000
           for i in range(0, len(s2), CH):
               (root / ('fast%02d.txt' % (i // CH + 1))).write_text(s2[i:i + CH], encoding='utf-8')
-          loader = '<!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中 v8…</div><script>\nvar N=3,done=0,boot=document.getElementById("boot"),CDN="https://cdn.jsdelivr.net/gh/huahua09-17/polar-field-notes@main/";\nsetTimeout(function(){if(document.getElementById("boot"))boot.textContent="正在加载，请稍候…";},15000);\nfunction getPart(i){var name="fast"+String(i+1).padStart(2,"0")+".txt";var b="?v="+encodeURIComponent((location.search.match(/[?&]v=([^&]+)/)||[])[1]||"8");return fetch(name+b).then(function(r){if(!r.ok)throw new Error("local");return r.text();}).catch(function(){return fetch(CDN+name+b).then(function(r){return r.text();});}).then(function(t){done++;boot.textContent="极地来信 正在加载 "+done+"/"+N+"…";return t.replace(/\\r?\\n$/,"");});}\nPromise.all(Array.from({length:N},function(_,i){return getPart(i)})).then(function(a){document.open();document.write(a.join(""));document.close();}).catch(function(e){boot.textContent="加载失败："+e.message});\n</script></body></html>'
+          loader = '<!doctype html><html><head><meta charset=utf-8><title>极地来信</title></head><body><div id=boot style="font:16px sans-serif;text-align:center;padding-top:40vh;color:#1b8fc9">极地来信 加载中 v9…</div><script>\nvar N=3,done=0,boot=document.getElementById("boot"),CDN="https://cdn.jsdelivr.net/gh/huahua09-17/polar-field-notes@main/";\nsetTimeout(function(){if(document.getElementById("boot"))boot.textContent="正在加载，请稍候…";},15000);\nfunction getPart(i){var name="fast"+String(i+1).padStart(2,"0")+".txt";var b="?v="+encodeURIComponent((location.search.match(/[?&]v=([^&]+)/)||[])[1]||"9");return fetch(name+b).then(function(r){if(!r.ok)throw new Error("local");return r.text();}).catch(function(){return fetch(CDN+name+b).then(function(r){return r.text();});}).then(function(t){done++;boot.textContent="极地来信 正在加载 "+done+"/"+N+"…";return t.replace(/\\r?\\n$/,"");});}\nPromise.all(Array.from({length:N},function(_,i){return getPart(i)})).then(function(a){document.open();document.write(a.join(""));document.close();}).catch(function(e){boot.textContent="加载失败："+e.message});\n</script></body></html>'
           (root / 'index.html').write_text(loader, encoding='utf-8')
 
-          # === 进入页复用封面视频 ===
-          _gate_css_old = _b64v.b64decode("LmdhdGUgPiBpbWd7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtoZWlnaHQ6MTAwJTtvYmplY3QtZml0OmNvdmVyO29iamVjdC1wb3NpdGlvbjpjZW50ZXIgMzQlfQ==").decode("utf-8")
-          _gate_css_new = _b64v.b64decode("LmdhdGUgPiBpbWcsLmdhdGUgPiB2aWRlb3twb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM0JX0uZ2F0ZSA+IHZpZGVve2JhY2tncm91bmQ6IzBhMmM0NH0=").decode("utf-8")
-          s2 = s2.replace(_gate_css_old, _gate_css_new, 1)
-          _gate_vh = _b64v.b64decode("PHZpZGVvIGNsYXNzPSJnYXRlLXZpZGVvIiBhdXRvcGxheSBtdXRlZCBsb29wIHBsYXlzaW5saW5lIHByZWxvYWQ9ImF1dG8iPjxzb3VyY2Ugc3JjPSJjb3Zlci5tcDQiIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz4=").decode("utf-8")
-          s2 = _rev.sub(r'(<section class="gate">\s*)<img[^>]*>', lambda m: m.group(1) + _gate_vh, s2, count=1)
           print('fast chars', len(s2))
           PY
       - name: Commit generated files
