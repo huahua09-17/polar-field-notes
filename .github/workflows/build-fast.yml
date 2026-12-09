@@ -85,7 +85,7 @@ jobs:
           _gate_css_new = _b64.b64decode("LmdhdGUgPiBpbWcsLmdhdGUgPiB2aWRlb3twb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3dpZHRoOjEwMCU7aGVpZ2h0OjEwMCU7b2JqZWN0LWZpdDpjb3ZlcjtvYmplY3QtcG9zaXRpb246Y2VudGVyIDM0JX0uZ2F0ZS1wb3N0ZXJ7ei1pbmRleDowfS5nYXRlID4gdmlkZW97ei1pbmRleDowO2JhY2tncm91bmQ6dHJhbnNwYXJlbnR9LmdhdGU6OmFmdGVye3otaW5kZXg6MX0=").decode("utf-8")
           s2 = s2.replace(_gate_css_old, _gate_css_new, 1)
           _gate_vh = _b64.b64decode("PGltZyBjbGFzcz0iZ2F0ZS1wb3N0ZXIiIHNyYz0iY292ZXItbG9vcC53ZWJwP3Y9OSIgYWx0PSIiPjx2aWRlbyBjbGFzcz0iZ2F0ZS12aWRlbyIgYXV0b3BsYXkgbXV0ZWQgbG9vcCBwbGF5c2lubGluZSBwcmVsb2FkPSJhdXRvIiBwb3N0ZXI9ImNvdmVyLXBvc3Rlci5qcGc/dj05Ij48c291cmNlIHNyYz0iY292ZXIubXA0P3Y9OSIgdHlwZT0idmlkZW8vbXA0Ij48L3ZpZGVvPg==").decode("utf-8")
-          s2 = _rev.sub(r'(<section class="gate">\s*)<img[^>]*>', lambda m: m.group(1) + _gate_vh, s2, count=1)
+          s2 = _re.sub(r'(<section class="gate">\s*)<img[^>]*>', lambda m: m.group(1) + _gate_vh, s2, count=1)
 
           CH = 380000
           for i in range(0, len(s2), CH):
