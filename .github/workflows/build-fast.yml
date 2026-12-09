@@ -1,8 +1,5 @@
 name: Build fast H5
-on:
-  push:
-    branches: [main]
-permissions:
+on:/n  workflow_dispatch:/npermissions:
   contents: write
 jobs:
   build:
